@@ -57,6 +57,39 @@
     { title: 'La vena de la hoja', category: 'VEGETAL · FLUJO', image: 'img/hoja2.jpg', alt: 'Detalle de una hoja y sus nervaduras', text: 'Las líneas se ramifican para que el agua alcance cada parte de la hoja.', color: '#a3c99a' },
     { title: 'La vena de la hoja', category: 'VEGETAL · FLUJO', image: 'img/hoja4.jpg', alt: 'Detalle de una hoja y sus nervaduras', text: 'Una red de caminos sostiene el tejido y acompaña su crecimiento.', color: '#a3c99a' },
 
+
+    // Nuevos materiales del repositorio. Se agregan al final para que los índices
+    // de los fragmentos guardados anteriormente sigan apuntando a la misma imagen.
+    { title: 'La DLA', category: 'MATERIA · PARTÍCULAS', image: 'img/DLA4.jpg', alt: 'Patrón dendrítico ramificado de una simulación DLA', text: 'Cada partícula se suma al borde existente: un movimiento imprevisible puede dejar una forma reconocible.', color: '#d0bd91' },
+    { title: 'La DLA', category: 'MATERIA · PARTÍCULAS', image: 'img/DLA5.jpg', alt: 'Estructura de DLA con ramas de distintos colores', text: 'Los colores distinguen zonas de un crecimiento que se expande sin un dibujo previo.', color: '#d0bd91' },
+    { title: 'La DLA', category: 'MATERIA · PARTÍCULAS', image: 'img/DLA6.jpg', alt: 'Ramificaciones de un patrón DLA sobre fondo oscuro', text: 'En el borde del agregado, encuentros mínimos se convierten en ramas cada vez más numerosas.', color: '#d0bd91' },
+    { title: 'La DLA', category: 'MATERIA · PARTÍCULAS', image: 'img/DLA7.jpg', alt: 'Simulación de partículas formando una estructura ramificada', text: 'No hay una rama que ordene a las demás: la figura emerge de encuentros sucesivos.', color: '#d0bd91' },
+    { title: 'La DLA', category: 'MATERIA · PARTÍCULAS', image: 'img/DLA8.jpg', alt: 'Dendritas que se expanden radialmente en una simulación', text: 'Del centro hacia afuera, pequeñas adhesiones trazan una red de bifurcaciones.', color: '#d0bd91' },
+
+    { title: 'La raíz', category: 'TIERRA · BAJO LA SUPERFICIE', image: 'img/raices3.jpg', alt: 'Raíces expuestas y entrelazadas', text: 'Las raíces rodean las irregularidades del suelo y encuentran lugar entre otras raíces.', color: '#c1a880' },
+    { title: 'La raíz', category: 'TIERRA · BAJO LA SUPERFICIE', image: 'img/raices4.jpg', alt: 'Raíces claras extendidas sobre la superficie del suelo', text: 'Lo que parece un solo tronco se transforma, bajo nuestros pies, en muchos recorridos.', color: '#c1a880' },
+    { title: 'La raíz', category: 'TIERRA · BAJO LA SUPERFICIE', image: 'img/raices5.jpg', alt: 'Raíces de árbol que se abren sobre el terreno', text: 'Cada desvío responde al terreno; desde arriba, todos forman parte de un mismo árbol.', color: '#c1a880' },
+
+    { title: 'El coral', category: 'MAR · COLONIA', image: 'img/coral5.jpg', alt: 'Coral rojo con muchas ramificaciones bajo el agua', text: 'En el mar, una colonia de formas pequeñas dibuja una copa sumergida.', color: '#c7888d' },
+    { title: 'El coral', category: 'MAR · COLONIA', image: 'img/coral6.jpg', alt: 'Coral de abanico rojo rodeado de agua', text: 'Las ramas del coral se abren en abanico, como si el agua sostuviera un árbol.', color: '#c7888d' },
+    { title: 'El coral', category: 'MAR · COLONIA', image: 'img/coral7.jpg', alt: 'Colonia de coral rojizo de estructura ramificada', text: 'De cerca, cada extremo parece independiente; de lejos, aparece una figura común.', color: '#c7888d' },
+    { title: 'El coral', category: 'MAR · COLONIA', image: 'img/coral8.jpg', alt: 'Coral amarillo ramificado sobre un fondo marino oscuro', text: 'Una arquitectura hecha por seres vivos recuerda a otras ramas que crecen lejos del agua.', color: '#c7888d' },
+
+    { title: 'La gota', category: 'AGUA · CERCA', image: 'img/gota2.jpg', alt: 'Pintura roja extendida en filamentos sobre un fondo claro', text: 'Una gota se desplaza y abre pequeños caminos. La forma registra la fuerza que la movió.', color: '#9bcdb5' },
+    { title: 'La gota', category: 'AGUA · CERCA', image: 'img/gota3.jpg', alt: 'Mancha de pintura rosada con bordes ramificados', text: 'A veces, una mancha alcanza para imaginar raíces, venas o un pequeño delta.', color: '#9bcdb5' },
+    { title: 'La gota', category: 'AGUA · CERCA', image: 'img/gota4.jpg', alt: 'Mancha roja de pintura con numerosas prolongaciones', text: 'El líquido avanza, se separa y deja una huella de movimientos que ya terminaron.', color: '#9bcdb5' },
+    { title: 'La gota', category: 'AGUA · CERCA', image: 'img/gota5.jpg', alt: 'Pintura roja proyectada en varias direcciones', text: 'No hay un tronco ni un cauce, pero la mancha vuelve a abrirse en ramas.', color: '#9bcdb5' },
+    { title: 'La gota', category: 'AGUA · CERCA', image: 'img/gota6.jpg', alt: 'Salpicadura roja con pequeñas ramas y gotas dispersas', text: 'Un gesto breve deja una estructura irrepetible, parecida a otras formas que tardan años en crecer.', color: '#9bcdb5' },
+
+    { title: 'El rayo', category: 'CIELO · INSTANTE', image: 'img/rayo4.jpg', alt: 'Rayo ramificado iluminando un cielo violeta', text: 'Durante un instante, una descarga muestra sus bifurcaciones en el cielo.', color: '#d7ad82' },
+    { title: 'El rayo', category: 'CIELO · INSTANTE', image: 'img/rayo5.jpg', alt: 'Varios rayos iluminando una tormenta sobre el agua', text: 'La tormenta ilumina caminos que aparecen y desaparecen antes de poder seguirlos.', color: '#d7ad82' },
+
+    // Fotografías de ríos que ya existían en img/ pero aún no figuraban en topics.
+    { title: 'El río', category: 'PAISAJE · DISTANCIA', image: 'img/rio4.jpg', alt: 'Cauces ramificados sobre tierra seca vistos desde arriba', text: 'Desde el aire, el cauce se parece a las ramas desnudas de un árbol.', color: '#89b8bf' },
+    { title: 'El río', category: 'PAISAJE · DISTANCIA', image: 'img/rio5.jpg', alt: 'Curso de agua y pequeños afluentes en una llanura verde', text: 'Los pequeños cursos confluyen en uno mayor: el paisaje se organiza siguiendo el agua.', color: '#89b8bf' },
+    { title: 'El río', category: 'PAISAJE · DISTANCIA', image: 'img/rio6.jpg', alt: 'Red de canales de río vista desde gran altura', text: 'Lo que parece una línea se convierte, desde lejos, en una red de caminos entrelazados.', color: '#89b8bf' },
+    { title: 'El río', category: 'PAISAJE · DISTANCIA', image: 'img/rio7.jpg', alt: 'Delta fluvial con múltiples canales sinuosos', text: 'El cauce se divide y vuelve a encontrarse, dibujando nuevas posibilidades de flujo.', color: '#89b8bf' },
+    { title: 'El río', category: 'PAISAJE · DISTANCIA', image: 'img/rio8.jpg', alt: 'Río ramificado atravesando una llanura verde', text: 'Las bifurcaciones del agua convierten la tierra en un mapa de conexiones.', color: '#89b8bf' },
   ];
   // Etapas narrativas: cada actualización avanza una vez; la última permanece abierta.
   // Las imágenes y los textos originales permanecen en topics, conservando sus índices
