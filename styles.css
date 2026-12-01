@@ -6,3 +6,12 @@
 .map-memory-note{font:7px/1.45 var(--mono);letter-spacing:.02em;color:#91a094;text-align:center;padding:0 3px}
 .connection{stroke:rgba(180,211,181,.42);stroke-width:1.25;stroke-dasharray:2 5}
 .connection.archive-connection{stroke:rgba(180,211,181,.11)}
+
+/* Progresión narrativa: una etapa por visita, sin alterar el mapa existente. */
+.phase-info{display:flex;flex-direction:column;gap:5px;padding:5px 5px 11px;border-bottom:1px solid rgba(225,235,220,.14);margin-bottom:2px}
+.phase-number{font:8px var(--mono);letter-spacing:.17em;color:#b4a182}
+.phase-title{font:500 12px var(--sans);letter-spacing:.05em;color:#e4e9dd}
+.phase-description{font:10px/1.55 var(--sans);color:#a1b3a3;margin:0}
+.start-over-button{color:#89998d;border-color:rgba(218,231,215,.10)}
+.start-over-button span{color:#8d9b8e}
+@media(max-width:760px){.phase-info{padding:5px 4px 9px}.phase-title{font-size:11px}.phase-description{font-size:9px}.phase-number{font-size:7px}}

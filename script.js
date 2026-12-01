@@ -58,6 +58,80 @@
     { title: 'La vena de la hoja', category: 'VEGETAL · FLUJO', image: 'img/hoja4.jpg', alt: 'Detalle de una hoja y sus nervaduras', text: 'Una red de caminos sostiene el tejido y acompaña su crecimiento.', color: '#a3c99a' },
 
   ];
+  // Etapas narrativas: cada actualización avanza una vez; la última permanece abierta.
+  // Las imágenes y los textos originales permanecen en topics, conservando sus índices
+  // para que la memoria de las versiones anteriores siga pudiendo reconstruirse.
+  const phaseStorageKey = 'casualidades-fenomeno-v1';
+  const groups = {
+    hojas: topic => topic.title === 'La hoja' || topic.title === 'La vena de la hoja',
+    arboles: topic => topic.title === 'Los árboles' || topic.title === 'La raíz',
+    rios: topic => topic.title === 'El río',
+    dla: topic => topic.title === 'La DLA',
+    coral: topic => topic.title === 'El coral',
+    rayo: topic => topic.title === 'El rayo',
+    agata: topic => topic.title === 'La ágata dendrítica',
+    gota: topic => topic.title === 'La gota'
+  };
+  const phases = [
+    { id: 'hojas', label: 'LAS HOJAS', description: 'Todo empieza en las nervaduras de una hoja.' },
+    { id: 'arboles', label: 'LOS ÁRBOLES', description: 'Las mismas bifurcaciones, ahora en ramas y raíces.' },
+    { id: 'rios', label: 'LOS RÍOS', description: 'El agua dibuja caminos sobre la tierra.' },
+    { id: 'dla', label: 'LA DLA', description: 'El azar también puede formar estructuras ramificadas.' },
+    { id: 'encuentros', label: 'TODAS LAS FORMAS', description: 'Hojas, árboles, ríos, DLA, corales, rayos, ágatas y gotas se encuentran.' }
+  ];
+  function readAndAdvancePhase() {
+    try {
+      const stored = localStorage.getItem(phaseStorageKey);
+      const previous = stored === null ? -1 : Number(stored);
+      const next = Number.isInteger(previous) && previous >= 0
+        ? Math.min(previous + 1, phases.length - 1) : 0;
+      localStorage.setItem(phaseStorageKey, String(next));
+      return next;
+    } catch {
+      // Si el navegador bloquea el almacenamiento, la obra sigue en la primera etapa.
+      return 0;
+    }
+  }
+  const phaseIndex = readAndAdvancePhase();
+  const currentPhase = phases[phaseIndex];
+  const phaseTopicIndices = topics.map((topic, index) => ({ topic, index }))
+    .filter(({ topic }) => phaseIndex === phases.length - 1 || groups[currentPhase.id](topic))
+    .map(({ index }) => index);
+  let topicDeck = [];
+
+  function shuffle(items) {
+    const result = [...items];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  // Al llegar a la última etapa, aparecen también todos los fenómenos menos
+  // frecuentes. Cada uno tiene su primer turno antes de la mezcla general.
+  const finalGroups = ['hojas', 'arboles', 'rios', 'dla', 'coral', 'rayo', 'agata', 'gota'];
+  let finalPrelude = phaseIndex === phases.length - 1
+    ? shuffle(finalGroups).map(group => {
+      const options = topics.map((topic, index) => groups[group](topic) ? index : -1).filter(index => index !== -1);
+      return options[Math.floor(Math.random() * options.length)];
+    }).filter(index => Number.isInteger(index))
+    : [];
+
+  function nextTopicIndex() {
+    if (finalPrelude.length) return finalPrelude.pop();
+    if (!topicDeck.length) topicDeck = shuffle(phaseTopicIndices);
+    return topicDeck.pop();
+  }
+
+  function updatePhaseUI() {
+    document.querySelector('#phaseNumber').textContent = `ETAPA ${phaseIndex + 1} / ${phases.length}`;
+    document.querySelector('#phaseTitle').textContent = currentPhase.label;
+    document.querySelector('#phaseDescription').textContent = currentPhase.description;
+    document.querySelector('#restart').firstChild.textContent =
+      phaseIndex === phases.length - 1 ? 'Seguir expandiendo ' : 'Siguiente fenómeno ';
+  }
+
   const colors = topics.map(topic => topic.color);
 
   let nodes = [];
@@ -203,7 +277,7 @@
     return { x: rand(left + 80, right - 80), y: rand(top + 80, bottom - 80) };
   }
   function createCard(point) {
-    const topicIndex = Math.floor(Math.random() * topics.length);
+    const topicIndex = nextTopicIndex();
     const topic = topics[topicIndex];
     const makeImage = Boolean(topic.image) && Math.random() < .58;
     const position = branchStep === 0 ? point : randomFreePosition();
@@ -281,6 +355,14 @@
   function archiveCurrentMap() {
     setActive(false); activePointer = null; saveMap(); window.location.reload();
   }
+  function startFromBeginning() {
+    if (!window.confirm('¿Empezar de cero? Se borrarán los fragmentos guardados en este navegador y volverás a la etapa de hojas.')) return;
+    try {
+      localStorage.removeItem(storageKey);
+      localStorage.removeItem(phaseStorageKey);
+    } catch { /* Si no se puede guardar, tampoco se puede borrar. */ }
+    window.location.reload();
+  }
   function animationFrame(now) {
     if (active && now >= nextGrowth) {
       if (latestPoint) createCard(latestPoint);
@@ -305,10 +387,12 @@
   document.querySelector('#zoomOut').addEventListener('click', () => { const { width, height } = stageSize(); zoomAt(scale / 1.2, width / 2, height / 2); });
   document.querySelector('#fitMap').addEventListener('click', fitMap);
   document.querySelector('#restart').addEventListener('click', archiveCurrentMap);
+  document.querySelector('#startOver').addEventListener('click', startFromBeginning);
   window.addEventListener('resize', () => { updateConnections(); });
 
   hintText.textContent = finePointer ? 'Mantené el click para sumar imágenes y palabras · rueda para zoom · click derecho + arrastre para desplazarte' : 'Mantené el dedo para sumar imágenes y palabras · pellizcá para acercar y desplazarte';
   restoreMap();
+  updatePhaseUI();
   updateTransform();
   requestAnimationFrame(animationFrame);
 })();

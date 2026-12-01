@@ -37,15 +37,21 @@
     </aside>
 
     <aside class="map-tools" aria-label="Controles del mapa">
+      <div class="phase-info" aria-live="polite">
+        <span class="phase-number" id="phaseNumber">ETAPA 1 / 5</span>
+        <strong class="phase-title" id="phaseTitle">LAS HOJAS</strong>
+        <p class="phase-description" id="phaseDescription">Todo empieza en las nervaduras de una hoja.</p>
+      </div>
       <div class="zoom-controls">
         <button type="button" id="zoomOut" aria-label="Alejar">−</button>
         <span id="zoomLabel">100%</span>
         <button type="button" id="zoomIn" aria-label="Acercar">+</button>
       </div>
       <button type="button" class="tool-button" id="fitMap">Ver mapa completo <span>⤢</span></button>
-      <button type="button" class="tool-button restart-button" id="restart">Reiniciar <span>↺</span></button>
+      <button type="button" class="tool-button restart-button" id="restart">Siguiente fenómeno <span>↺</span></button>
+      <button type="button" class="tool-button start-over-button" id="startOver">Empezar de cero <span>⟲</span></button>
       <span class="map-count" id="mapCount">0 fragmentos · 0 ecos</span>
-      <span class="map-memory-note">Al actualizar, las imágenes quedan guardadas en este navegador.</span>
+      <span class="map-memory-note">Las conexiones anteriores permanecen como ecos. Al recargar, aparece otro fenómeno.</span>
     </aside>
 
     <footer class="footer">
